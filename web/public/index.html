@@ -26,7 +26,7 @@
 </head>
 <body>
 
-<nav class="topbar dark">
+<nav class="topbar solid">
   <div class="wrap topbar-in">
     <button class="burger" id="burger" type="button" aria-expanded="false"
             aria-controls="drawer" title="Menu">
@@ -44,7 +44,7 @@
       <a href="#phrases">Phrases</a>
       <a href="#how">How it works</a>
       <a href="#corpus">Our data</a>
-      <a href="#abstract">Abstract</a>
+      <a href="#abstract">Documents</a>
       <a class="btn btn-sm btn-primary" href="#volunteer">Volunteer</a>
       <a class="btn btn-sm ghost" href="dashboard.html">Team sign-in</a>
       <button class="theme" type="button" aria-pressed="false" title="Switch to dark">
@@ -71,7 +71,7 @@
     <a href="#phrases">The twenty phrases</a>
     <a href="#how">How it works</a>
     <a href="#corpus">Our data</a>
-    <a href="#abstract">Abstract</a>
+    <a href="#abstract">Documents</a>
     <a href="#ethics">Ethics and privacy</a>
     <a href="#team">Team</a>
     <a href="#volunteer">Volunteer to be recorded</a>
@@ -267,19 +267,31 @@
 <section class="band" id="abstract">
   <div class="wrap">
     <div class="s-head">
-      <h2>Abstract</h2>
-      <p>The full project abstract, as submitted.</p>
+      <h2>Project documents</h2>
+      <p>Read them here in the page. Nothing opens in a new tab.</p>
     </div>
     <div class="panel" id="abstractCard">
       <h3>ANTARVANI: A Camera-Only Silent Speech Interface for Hindi Care
         Phrases with Few-Shot Personalisation</h3>
       <p class="sm" style="margin-top:8px">B.Tech Computer Science &amp;
         Engineering major project, Amity School of Engineering and Technology,
-        Amity University Mumbai, 2026–27.</p>
+        Amity University Mumbai, 2026-27.</p>
+
+      <!-- Each button starts hidden and is revealed by site.js only after the
+           PDF behind it answers a HEAD request. A button that opens an empty
+           grey frame is worse than one that was never offered. -->
       <div class="acts" style="margin-top:14px">
-        <button class="btn btn-primary" id="readAbstract" type="button">
+        <button class="btn btn-primary" id="docAbstract" type="button" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1v14"/><path d="M6 17h12v3H6a2 2 0 0 1 0-4"/></svg>
-          Read it here
+          Read the abstract
+        </button>
+        <button class="btn" id="docSynopsis" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+          Read the synopsis
+        </button>
+        <button class="btn" id="docPaper" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v13H6a2 2 0 0 1-2-2z"/><path d="M17 8h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><path d="M8 9h5M8 13h5M8 17h3"/></svg>
+          Read the research paper
         </button>
       </div>
       <div id="abstractNote" style="margin-top:12px"></div>
@@ -444,7 +456,7 @@
   </div>
 </section>
 
-<footer class="site-foot dark">
+<footer class="site-foot solid">
   <div class="wrap">
     <div class="foot-g">
       <div>
@@ -459,7 +471,7 @@
           <li><a href="#problem">The problem</a></li>
           <li><a href="#how">How it works</a></li>
           <li><a href="#corpus">Our data</a></li>
-          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#abstract">Documents</a></li>
         </ul>
       </div>
       <div>
@@ -487,14 +499,14 @@
 </footer>
 
 <!-- the abstract, shown in the page rather than in a new tab -->
-<div class="box" id="pdfBox" hidden role="dialog" aria-modal="true" aria-label="Project abstract">
+<div class="box" id="pdfBox" hidden role="dialog" aria-modal="true" aria-label="Project document">
   <button class="x" id="pdfClose" type="button" title="Close">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     <span class="sr">Close</span>
   </button>
   <div class="pdfwrap">
-    <iframe id="pdfFrame" title="Project abstract"></iframe>
-    <div class="cap">Abstract · ANTARVANI</div>
+    <iframe id="pdfFrame" title="Project document"></iframe>
+    <div class="cap" id="pdfCap">ANTARVANI</div>
   </div>
 </div>
 

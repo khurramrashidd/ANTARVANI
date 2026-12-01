@@ -24,7 +24,14 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[c]));
 
-const ABSTRACT = 'data/abstract.pdf';
+/* The three documents the site can show. Each is dropped into
+   web/public/data/ by hand under exactly this name; nothing generates them.
+   A document that is not there is an ordinary state, not an error. */
+const DOCS = [
+  { btn: '#docAbstract', file: 'data/abstract.pdf', label: 'Project abstract' },
+  { btn: '#docSynopsis', file: 'data/synopsis.pdf', label: 'Project synopsis' },
+  { btn: '#docPaper', file: 'data/paper.pdf', label: 'Research paper' },
+];
 
 /* ---------------------------------------------------------------- phrases */
 const grid = $('#phraseGrid');
@@ -43,13 +50,17 @@ if (built) {
     { year: 'numeric', month: 'long' });
 }
 
-/* --------------------------------------------------------------- abstract */
+/* -------------------------------------------------------------- documents */
 const pdfBox = $('#pdfBox');
-const pdfBtn = $('#readAbstract');
 
-function openPdf() {
+function openPdf(file, label) {
   if (!pdfBox) return;
-  $('#pdfFrame').src = ABSTRACT;
+  const frame = $('#pdfFrame');
+  frame.title = label;
+  frame.src = file;
+  pdfBox.setAttribute('aria-label', label);
+  const cap = $('#pdfCap');
+  if (cap) cap.textContent = `${label} · ANTARVANI`;
   pdfBox.hidden = false;
   $('#pdfClose')?.focus();
 }
@@ -58,24 +69,39 @@ function closePdf() {
   pdfBox.hidden = true;
   $('#pdfFrame').src = 'about:blank';
 }
-pdfBtn?.addEventListener('click', openPdf);
 $('#pdfClose')?.addEventListener('click', closePdf);
 document.addEventListener('click', (e) => { if (e.target === pdfBox) closePdf(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePdf(); });
 
-// A button that opens an empty grey frame is worse than one that is not
-// offered. The abstract is dropped in by hand, so its absence is ordinary.
-fetch(ABSTRACT, { method: 'HEAD' })
-  .then((r) => { if (!r.ok) throw new Error(String(r.status)); })
-  .catch(() => {
-    if (pdfBtn) pdfBtn.disabled = true;
-    const note = $('#abstractNote');
-    if (note) {
-      note.innerHTML = '<div class="notice">The abstract has not been '
-        + 'published yet. Put the PDF at <code>web/public/data/abstract.pdf</code> '
-        + 'and deploy again, and it opens here in the page.</div>';
-    }
-  });
+// A button that opens an empty grey frame is worse than one that was never
+// offered, so every button starts hidden in the markup and is shown only
+// once its file answers. The content-type is checked as well as the status:
+// a hosting rewrite can answer 200 with index.html for a path that holds no
+// PDF, and that would otherwise read as a hit.
+Promise.all(DOCS.map((d) => {
+  const btn = $(d.btn);
+  if (!btn) return Promise.resolve(false);
+  return fetch(d.file, { method: 'HEAD' })
+    .then((r) => {
+      const type = r.headers.get('content-type') || '';
+      if (!r.ok || !/pdf/i.test(type)) return false;
+      btn.hidden = false;
+      btn.addEventListener('click', () => openPdf(d.file, d.label));
+      return true;
+    })
+    .catch(() => false);
+})).then((found) => {
+  if (found.some(Boolean)) return;
+  // Nothing is published yet. One quiet line, rather than three dead buttons.
+  const note = $('#abstractNote');
+  if (note) {
+    note.innerHTML = '<div class="notice">The documents are not published '
+      + 'yet. Put them in <code>web/public/data/</code> as '
+      + '<code>abstract.pdf</code>, <code>synopsis.pdf</code> and '
+      + '<code>paper.pdf</code>, deploy again, and each one appears here as '
+      + 'a button that opens it inside this page.</div>';
+  }
+});
 
 /* ------------------------------------------------------- volunteer signup */
 const form = $('#volForm');

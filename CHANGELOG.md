@@ -4,6 +4,20 @@ Zip files are numbered: `ANTARVANI_app_v01.zip`, `v02`, `v03` … Always use the
 highest number. (This is the delivery number, not the app's `version:` in
 pubspec.yaml, which stays 1.0.0+3 until you decide to change it.)
 
+## v45 — 19 Nov 2026 (second)
+
+**The near-black bar is gone.** It made the page look like two sites stacked
+on top of each other. The bar, the drawer and the footer are now a soft
+green-grey keyed off the project teal — light enough to print and to put on
+an unknown projector, tinted enough to hold the page's edges rather than
+dissolve into them.
+
+The colours are seven variables (`--bar`, `--bar-line`, `--bar-ink`,
+`--bar-ink2`, `--bar-ink3`, `--bar-hov`, `--bar-ctl`, `--bar-edge`) with a
+dark-mode set beside them, so the chrome follows the theme instead of
+staying light on a dark page. The class is `.solid`, not `.dark`, because it
+is not dark any more and a lying class name is a trap for the next change.
+
 ## v44 — 19 Nov 2026
 
 **A dark header and footer, and a hamburger drawer.** The project page had a
